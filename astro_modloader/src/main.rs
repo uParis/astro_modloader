@@ -24,7 +24,8 @@ use unreal_mod_manager::{
     version::GameBuild,
 };
 use unreal_mod_manager::{
-    unreal_cpp_bootstrapper::config::GameSettings, unreal_mod_integrator::IntegratorConfig,
+    ue4ss::Ue4ssSharedFile, unreal_cpp_bootstrapper::config::GameSettings,
+    unreal_mod_integrator::IntegratorConfig,
 };
 
 use astro_mod_integrator::AstroIntegratorConfig;
@@ -116,7 +117,9 @@ lazy_static! {
 
 impl AstroGameConfig {
     fn get_api(&self) -> GithubApi {
-        let mut api = GithubApi::new("AstroTechies", "astro_modloader");
+        // This fork updates from its own releases: updating from upstream would
+        // silently drop UE4SS support (enable_ue4ss).
+        let mut api = GithubApi::new("uParis", "astro_modloader");
         api.current_version(cargo_crate_version!());
         api.prerelease(true);
         api
@@ -150,7 +153,7 @@ where
         GameBuild::try_from(&game_build_string).ok()
     }
 
-    const WINDOW_TITLE: &'static str = "astro_modloader (Rust)";
+    const WINDOW_TITLE: &'static str = "astro_modloader (Rust) + UE4SS";
     const CONFIG_DIR: &'static str = "AstroModLoader";
     const CRATE_VERSION: &'static str = cargo_crate_version!();
     const ABOUT_TEXT: &'static str = concat!(
@@ -223,6 +226,25 @@ where
 
     fn get_icon(&self) -> Option<IconData> {
         Some(RGB_DATA.clone())
+    }
+
+    /// Lua libraries that AstroModLoader Classic writes next to UE4SS mods
+    /// (see assets/ue4ss/NOTICE.md). Written the same way, so AMLC-style UE4SS
+    /// mods (`enable_ue4ss`) find them here too.
+    fn get_ue4ss_shared_files(&self) -> Vec<Ue4ssSharedFile> {
+        vec![
+            // A stock copy shipped with UE4SS is kept.
+            Ue4ssSharedFile {
+                relative_path: "UEHelpers/UEHelpers.lua",
+                data: include_bytes!("../assets/ue4ss/UEHelpers.lua"),
+                overwrite: false,
+            },
+            Ue4ssSharedFile {
+                relative_path: "AstroHelpers/AstroHelpers.lua",
+                data: include_bytes!("../assets/ue4ss/AstroHelpers.lua"),
+                overwrite: true,
+            },
+        ]
     }
 
     fn get_cpp_loader_config() -> GameSettings {

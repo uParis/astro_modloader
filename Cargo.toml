@@ -2,14 +2,15 @@
 members = ["astro_mod_integrator", "astro_modloader"]
 
 [workspace.package]
-version = "0.1.16"
+version = "0.1.16-ue4ss.1"
 authors = ["AstroTechies, localcc, konsti219"]
 description = "astro_modloader (Rust)"
 
 [workspace.dependencies]
 astro_mod_integrator = { path = "./astro_mod_integrator" }
 
-unreal_mod_manager = { rev = "79c6f34406e8c24dc79720b14f340eed7f8d6988", git = "https://github.com/AstroTechies/unrealmodding", features = [
+# Fork with UE4SS support for enable_ue4ss mods (unreal_mod_manager::ue4ss).
+unreal_mod_manager = { rev = "bb05a029595012088fa631cb4579ed6c23180c3b", git = "https://github.com/uParis/unrealmodding", features = [
     "ue4_27",
     "cpp_loader",
 ] }
