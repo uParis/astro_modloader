@@ -12,7 +12,8 @@ accepted = [
     "MPL-2.0",
     "BSD-3-Clause",
     "ISC",
-    "Unicode-3.0"
+    "Unicode-3.0",
+    "Apache-2.0 WITH LLVM-exception"
 ]
 
 [unreal_asset.clarify]
