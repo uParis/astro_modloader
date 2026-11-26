@@ -1,0 +1,59 @@
+# Copied from AstroTechies/unrealmodding (MIT, see LICENSE) at commit
+# 79c6f34406e8c24dc79720b14f340eed7f8d6988, with UE4SS support added
+# (src/ue4ss.rs). Every other unrealmodding crate still comes from upstream,
+# at that same commit: only this crate is carried by astro_modloader.
+[package]
+name = "unreal_mod_manager"
+version = "0.1.16"
+authors = ["AstroTechies", "localcc", "konsti219"]
+license = "MIT"
+description = "Tools for making and loading Unreal Engine Mods."
+repository = "https://github.com/AstroTechies/unrealmodding"
+edition = "2021"
+publish = false
+
+[features]
+no_bulk_data = ["unreal_mod_integrator/no_bulk_data"]
+cpp_loader = ["dep:unreal_cpp_bootstrapper", "dep:tempfile", "dep:dll_injector"]
+cpp_loader_gui = ["cpp_loader", "unreal_cpp_bootstrapper?/gui"]
+# Ue versions
+# If you want support for other ue versions, you can make a pull request with the support added,
+# or make an issue asking for a specific ue version to be supported.
+ue4_23 = ["unreal_mod_integrator/ue4_23"]
+ue4_27 = ["unreal_mod_integrator/ue4_27"]
+
+default = ["ue4_27"]
+
+[dependencies]
+dll_injector = { git = "https://github.com/AstroTechies/unrealmodding", rev = "79c6f34406e8c24dc79720b14f340eed7f8d6988", optional = true }
+unreal_asset = { git = "https://github.com/AstroTechies/unrealmodding", rev = "79c6f34406e8c24dc79720b14f340eed7f8d6988" }
+unreal_cpp_bootstrapper = { git = "https://github.com/AstroTechies/unrealmodding", rev = "79c6f34406e8c24dc79720b14f340eed7f8d6988", optional = true }
+unreal_helpers = { git = "https://github.com/AstroTechies/unrealmodding", rev = "79c6f34406e8c24dc79720b14f340eed7f8d6988" }
+unreal_mod_integrator = { git = "https://github.com/AstroTechies/unrealmodding", rev = "79c6f34406e8c24dc79720b14f340eed7f8d6988" }
+unreal_mod_metadata = { git = "https://github.com/AstroTechies/unrealmodding", rev = "79c6f34406e8c24dc79720b14f340eed7f8d6988" }
+unreal_pak = { git = "https://github.com/AstroTechies/unrealmodding", rev = "79c6f34406e8c24dc79720b14f340eed7f8d6988" }
+
+directories = "4.0.1"
+eframe = "0.29.1"
+egui_extras = "0.29.1"
+lazy_static = "1.4.0"
+log = "0.4.20"
+open = "3.2.0"
+parking_lot = "0.12.1"
+petgraph = "0.6.3"
+regex = "1.9.3"
+reqwest = { version = "0.11.18", features = ["blocking", "json"] }
+semver = "1.0.18"
+serde = { version = "1.0.183", features = ["derive"] }
+serde_json = "1.0.104"
+steamlocate = "1.1.1"
+sha2 = "0.10.6"
+tempfile = { version = "3.4.0", optional = true }
+hex = "0.4.3"
+egui_commonmark = "0.18.0"
+rfd = "0.17.2"
+# UE4SS install (atenfyr build, as AstroModLoader Classic does)
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.11.0"

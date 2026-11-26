@@ -13,16 +13,20 @@ installed the same way as AstroModLoader Classic:
   `%LocalAppData%\Astro\Saved\Paks\UE4SS\<mod_id>\`, and enabled in a `mods.txt` next to it;
 - the shared `UEHelpers` and `AstroHelpers` Lua libraries are written to `UE4SS\shared\`
   (see [`assets/ue4ss/NOTICE.md`](astro_modloader/assets/ue4ss/NOTICE.md));
+- if UE4SS is not in the game folder, it is downloaded and installed there (Windows), from
+  the same build as AstroModLoader Classic
+  ([atenfyr/RE-UE4SS](https://github.com/atenfyr/RE-UE4SS/releases/tag/latest));
 - UE4SS is told to load mods from there with a `+ModsFolderPaths` line in
   `UE4SS-settings.ini` (Windows; under Proton the line to add is shown instead);
 - a disabled mod loses its UE4SS files along with its .pak, at the next integration.
 
-UE4SS itself must be installed in the game folder: the mod loader warns when it is missing.
-Paths inside a .pak are checked before extraction: an entry that would escape its mod folder
-is skipped. The mod loader updates itself from this fork's releases only.
+Nothing UE4SS-related happens until a mod sets `enable_ue4ss`. Paths inside a .pak (and inside
+the UE4SS archive) are checked before extraction: an entry that would escape its folder is
+skipped. The mod loader updates itself from this fork's releases only.
 
-The UE4SS support lives in the companion fork of
-[unrealmodding](https://github.com/uParis/unrealmodding) (`unreal_mod_manager::ue4ss`).
+The UE4SS support lives in [`unreal_mod_manager/`](unreal_mod_manager), a copy of that crate
+from [AstroTechies/unrealmodding](https://github.com/AstroTechies/unrealmodding) (MIT) with
+`src/ue4ss.rs` added; every other unrealmodding crate still comes from upstream.
 
 ## Repository Status
 

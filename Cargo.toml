@@ -1,5 +1,5 @@
 [workspace]
-members = ["astro_mod_integrator", "astro_modloader"]
+members = ["astro_mod_integrator", "astro_modloader", "unreal_mod_manager"]
 
 [workspace.package]
 version = "0.1.16-ue4ss.1"
@@ -9,8 +9,10 @@ description = "astro_modloader (Rust)"
 [workspace.dependencies]
 astro_mod_integrator = { path = "./astro_mod_integrator" }
 
-# Fork with UE4SS support for enable_ue4ss mods (unreal_mod_manager::ue4ss).
-unreal_mod_manager = { rev = "bb05a029595012088fa631cb4579ed6c23180c3b", git = "https://github.com/uParis/unrealmodding", features = [
+# Carried in this repository (unreal_mod_manager/, copied from
+# AstroTechies/unrealmodding with UE4SS support added). Its own dependencies
+# on the other unrealmodding crates still point to upstream.
+unreal_mod_manager = { path = "./unreal_mod_manager", features = [
     "ue4_27",
     "cpp_loader",
 ] }
